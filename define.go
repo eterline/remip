@@ -27,7 +27,8 @@ var (
 	}
 
 	CloudflareRegistry = map[string]HeaderParseFunc{
-		ExtHeaderCFConnectingIP:   parser.ParseForwarded,
-		ExtHeaderCFConnectingIPv6: parser.ParseForwarded,
+		ExtHeaderCFConnectingIP:   parser.ParseXRealIP,
+		ExtHeaderCFConnectingIPv6: parser.ParseXRealIP,
+		ExtHeaderTrueClientIP:     parser.ParseXRealIP,
 	}
 )
